@@ -16,7 +16,7 @@ Generate, edit, and extend AI video clips in Google Flow (`flow.google.com`) wit
 
 - Toggle `Agente de Flow` **off** for deterministic direct-bar control (`Video`, `Ingredientes` vs `Fotogramas`, `16:9` or `9:16`, model, resolution, duration, output count).
 - Choose the model intentionally:
-  - **`Omni 1.2 Flash`:** default for character acting, spoken dialogue with lip-sync, flexible duration slider, and in-editor timeline `Extender`.
+  - **`Omni 1.2 Flash`:** supports direct `3–15 s` generation (`Longitud`) and in-editor `Extender`; default for character acting and spoken dialogue with lip-sync. Choose `10–12 s` directly (with `x2` takes for spoken dialogue) when regenerating a full scene, reserving `Extender` for lengthening an already-approved clip.
   - **`Veo 3.1 - Lite`:** fixed presets (`4 s`, `6 s`, `8 s`) at much lower credit cost; use for rapid concept checks or atmospheric B-roll without complex acting.
 - Open top-bar `Configuración` and confirm `Generar videos sin sonido` is **off** whenever SFX or speech is needed, and confirm `"Marca de agua visible"` matches delivery rules.
 
@@ -26,7 +26,7 @@ Structure each prompt in five concise parts:
 1. **Style, lens, and aspect:** visual realism, lighting palette, camera framing, orientation.
 2. **Subject and scene continuity:** exact wardrobe, props, and environment cues.
 3. **Paced action beats:** ~1 beat per `2 s`, plus a `1.5–2 s` settling beat so action never cuts mid-motion.
-4. **Audio and spoken dialogue:** reserve ~`1 s` lead-in, `2.5–3 s` per 5–8 word line, and a `1.5–2 s` closing gesture/audio tail. Write cinematography in English, specify language/accent/tone and lip-sync, and quote target-language speech verbatim (e.g., `speaks in a cheerful young Latin-American Spanish voice: "¡...!"`) to avoid spoken meta-instructions or baked subtitles.
+4. **Audio and spoken dialogue:** reserve ~`1 s` lead-in, `2.5–3 s` per 5–8 word line (or budget ~`4–5` spoken syllables/second for longer multi-clause lines—`~5–6 s` for 25–30 syllables—plus entry action and a `2 s` closing beat), and a closing gesture/audio tail. Write cinematography in English, specify language/accent/tone and lip-sync, quote target-language speech verbatim (e.g., `speaks in a cheerful young Latin-American Spanish voice: "¡...!"`), and spell out numerals as target-language words (e.g., `"uno, dos, tres"` instead of `"1, 2, 3"`) so speech stays in the target language without rendered digits, spoken meta-instructions, or baked subtitles.
 5. **Clean output constraints:** end with explicit SFX guidance and `no subtitles, no on-screen text, no watermarks` (or `no dialogue` when SFX-only).
 
 ## 4. Edit and extend clips (`/edit/<clip-id>`)
