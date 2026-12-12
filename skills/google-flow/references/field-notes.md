@@ -1,0 +1,27 @@
+# Field notes
+
+Update this file whenever a live Google Flow run reveals a UI quirk, model constraint, credit rate, or prompting/pacing lesson. Keep all notes generic: never record emails, credit balances, project IDs, clip IDs, or capability URLs.
+
+## 2026-12-12 — Browser automation, UI, and pricing observations (Spanish locale)
+
+### Browser automation and UI quirks
+
+- **SPA edit-view hydration:** Navigating directly to `/edit/<clip-id>` renders an empty shell immediately after load; wait for timeline controls before snapshotting or interacting.
+- **Overlays vs popovers:** Angular Material modal backdrops (`div.cdk-overlay-backdrop`) in project view can intercept clicks and ignore `Escape` — dismiss them by clicking `.cdk-overlay-backdrop` only when an overlay is open. By contrast, the timeline `Extender duración` popover closes cleanly with `Escape`.
+- **TipTap/ProseMirror prompt inputs:** Flow uses `contenteditable` paragraphs inside named ARIA `textbox` roles (`¿Qué quieres crear?`, `Describe cómo quieres editar este video…`, `¿Qué sucederá ahora?`). Target via `--role textbox --name "..."` rather than `<textarea>`.
+- **Duration sliders:** CSS attribute selectors such as `[role='slider'][aria-label=...]` time out; target via `--role slider --name "Longitud"` (direct bar) or `--role slider --name "Extender duración"` (timeline extend), and adjust with `ArrowLeft`, `ArrowRight`, `Home`, and `End`.
+- **Prompt clearing:** Direct generation can clear the prompt box automatically even when `Borrar la instrucción al enviar` appears off in top-bar settings.
+
+### Models, duration bounds, and credit scaling
+
+| Mode / Model | Observed Durations | Observed Credit Rate | Best Fit |
+|---|---|---|---|
+| Direct / `Omni 1.2 Flash` (720p) | `Longitud` slider (step `"3"` = `6 s`, `"5"` = `8 s`) | `~3` credits/s per output (`36` for `6 s x2`, `48` for `8 s x2`) | Expressive character acting, lip-sync, rich lighting |
+| Direct / `Veo 3.1 - Lite` | Presets: `4 s`, `6 s`, `8 s` | `10` credits for `8 s x2` | Fast concept drafts, scenic B-roll |
+| Timeline `Extender` / `Omni 1.2 Flash` | `Extender duración` slider: `3 s` (`Home`) to `10 s` (`End`) in `1 s` steps | `3` credits/s (`9` credits for `3 s`, `18` for `6 s`, `30` for `10 s`) | Lengthening clipped endings and adding spoken closing beats |
+
+### Pacing and dialogue learnings
+
+- **Avoid packing 4–5 action beats into `6 s`:** The final beat gets clipped mid-motion or mid-effect (e.g., cutting right as magic sparkles hit the lens without time to settle).
+- **Bridge last-frame transitions in `Extender`:** When extending past a heavy visual effect (sparkles, snow burst, camera flare), explicitly instruct the foreground effect to drift aside and clear in the first ~1 s before the character delivers a quoted line and resolves cleanly.
+- **Video `Extender` verification (`6 s` → `12 s`):** Extending `+6 s` (`18` credits on `Omni 1.2 Flash`) finished in under ~60 s, updating `Duración total:` to `00:12:00` while preserving the active `/edit/<clip-id>` view (the extended version appears as the active card in `Historial` with a `"Volver a extender"` retry chip on the tail, while the original clip stays preserved in `Historial`). Visual timeline inspection confirmed seamless subject/wardrobe/cabin continuity from the sparkle transition (`06–08 s`) into expressive talking frames (`08–10 s`) with no subtitles or watermarks burned into the visible frames. Because headless browser checks cannot verify audio, direct the human reviewer to play the active `Historial` take from `00:00:00` to judge Spanish pronunciation and closing-beat timing.
