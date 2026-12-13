@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Add `fish-audio` playbook and live field notes for TTS synthesis, voice cloning, zero-shot MessagePack references, API scopes, and credit separation.
 - Add `google-flow` playbook and live field notes for creating, prompting, and extending videos in Google Flow.
 - Add `spec-ir` with guarded edges, atomic node rules, and generated Mermaid and overviews; retain support for unversioned graphs.
 - Generate Spec-IR descriptions in full sentences and retain spaces and safe punctuation in quoted Mermaid labels.
