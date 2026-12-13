@@ -9,7 +9,8 @@ Generate, edit, and extend AI video clips in Google Flow (`flow.google.com`) wit
 
 ## 1. Session and credit guardrails
 
-- Reuse an authenticated Flow session; when `local-browser` / `browser-pool` is installed, lease `--slot identity` and pass explicit `--tab TARGET_ID` on every action. Keep unrelated tabs untouched and never log CDP capability URLs or account details.
+- Reuse an authenticated Flow session; when `local-browser` / `browser-pool` is installed, lease `--slot identity` and target the reused Flow tab explicitly on every action.
+- **Default tab preference in the shared `identity` browser:** Inspect `context.pages()` first; if one or more Google Flow tabs (`flow.google.com`) are already open, **reuse an existing Flow tab and leave it open after disconnecting** (`await browser.close()` only — never `page.close()` on reused/human-observable Flow tabs) so the user can monitor generations continuously without cold-reloading Flow or wasting resources. Only open a new Flow tab when none exists (and leave it open on exit once Flow is active); never navigate, alter, or close unrelated non-Flow tabs.
 - Verify model, resolution, duration, output count (`x1`–`x4`), sound setting, and visible watermark toggle before clicking generate so credits are not wasted on misconfigured batches.
 
 ## 2. Configure direct generation
