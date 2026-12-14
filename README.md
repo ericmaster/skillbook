@@ -13,9 +13,10 @@ Portable playbooks for coding agents and their human collaborators.
 | [`context-cleanup`](skills/context-cleanup/SKILL.md) | Audit and prune a repository’s docs and artifacts. Resolve stale or contradictory guidance without losing requirements or evidence. Not for chat compaction. |
 | [`context-hygiene`](skills/context-hygiene/SKILL.md) | Write and revise concise specs, plans, runbooks, reports, and agent instructions. Keep rules in one place and verify readers can still find them. |
 | [`datadog`](skills/datadog/SKILL.md) | Find and install just the official Datadog Labs skill needed for the current task. |
-| [`fish-audio`](skills/fish-audio/SKILL.md) | Synthesize speech, clone voices, and troubleshoot Fish Audio TTS models, S3 tags, MessagePack zero-shot references, API scopes, and credit wallets. |
+| [`fish-audio`](skills/fish-audio/SKILL.md) | Synthesize speech, automate Web TTS Studio, clone voices, and troubleshoot Fish Audio API scopes, S3 tags, MessagePack references, and credit wallets. |
 | [`google-flow`](skills/google-flow/SKILL.md) | Create, configure, prompt, and extend AI videos in Google Flow; capture UI quirks and pacing learnings in field notes. |
 | [`opencode`](skills/opencode/SKILL.md) | Work with the OpenCode CLI, models, servers, and MCP; troubleshoot xAI authentication via an indexed reference. |
+| [`payphone`](skills/payphone/SKILL.md) | Integrate or verify Payphone API Sale: token, store id, IVA cents, charge status, and callbacks. |
 | [`presentation-design`](skills/presentation-design/SKILL.md) | Design or improve presentations, pitch decks, and executive slides. Shape the narrative, choose visuals, and verify the rendered slides and exported PDF. |
 | [`root-session`](skills/root-session/SKILL.md) | Use `/root-session <task>` to hand off a task and its context to a new session you can follow. Use `/root-session` by itself to hand off the current task. |
 | [`session-finder`](skills/session-finder/SKILL.md) | Find an existing Antigravity, Claude Code, Codex, or OpenCode session using its native picker or list, without searching transcript contents. |

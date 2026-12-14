@@ -2,8 +2,9 @@
 
 ## [Unreleased]
 
-- Add `fish-audio` playbook and live field notes for TTS synthesis, voice cloning, zero-shot MessagePack references, API scopes, and credit separation.
+- Add `fish-audio` playbook and live field notes for API TTS, Web TTS Studio automation, static playback post-processing, voice cloning, MessagePack references, API scopes, and credit separation.
 - Add `google-flow` playbook and live field notes for creating, prompting, and extending videos in Google Flow.
+- Add `payphone` for API Sale credentials, IVA-inclusive cents, confirmation, and live probe notes.
 - Add `spec-ir` with guarded edges, atomic node rules, and generated Mermaid and overviews; retain support for unversioned graphs.
 - Generate Spec-IR descriptions in full sentences and retain spaces and safe punctuation in quoted Mermaid labels.
 - Add `session-finder` with Antigravity, Claude Code, Codex, and OpenCode references.
