@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Add `realistic-media-prompts` for cross-model found-photograph realism, Minor Mode guardrails, regional specificity, and image-to-video keyframe workflows.
 - Add `fish-audio` playbook and live field notes for API TTS, Web TTS Studio automation, static playback post-processing, voice cloning, MessagePack references, API scopes, and credit separation.
 - Add `google-flow` playbook and live field notes for creating, prompting, and extending videos in Google Flow.
 - Add `payphone` for API Sale credentials, IVA-inclusive cents, confirmation, and live probe notes.
